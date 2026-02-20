@@ -1,0 +1,1344 @@
+;Ryu's Hypers
+;----------------------------------------------------------------------
+;---------------------------------------------------------------------------
+;Shinkuu Hadou Ken DM
+[Statedef 2000]
+type = S
+movetype = A
+physics = S
+anim = 2000
+ctrl = 0
+sprpriority = 1
+juggle = 2
+poweradd = 0
+velset = 0,0
+
+[State 2000, posset]
+type = PosSet
+trigger1 = PrevStateno = 1025 || PrevStateno = 1030
+y = 0
+
+[State 2000, Super Cancel]
+type = Explod
+triggerall = AnimElem = 3
+trigger1 = PrevStateno = 1000 || PrevStateno = 1005 || PrevStateno = 1025 || PrevStateno = 1030
+anim = 7020
+pos = 65,66
+postype = left
+facing = 1
+ownpal = 1
+supermovetime = 30
+scale = 0.5,0.5
+ignorehitpause = 1
+removeongethit = 0
+sprpriority = 4
+
+[State 2000, Super Cancel1]
+type = Explod
+triggerall = AnimElem = 3
+trigger1 = PrevStateno = 1000 || PrevStateno = 1005 || PrevStateno = 1025 || PrevStateno = 1030
+anim = 7021
+pos = -5,65
+postype = left
+facing = 1
+ownpal = 1
+supermovetime = 30
+scale = 1.5,1
+ignorehitpause = 1
+removeongethit = 0
+sprpriority = 5
+
+[State 2000, Super Cancel2]
+type = Explod
+triggerall = AnimElem = 3
+trigger1 = PrevStateno = 1000 || PrevStateno = 1005 || PrevStateno = 1025 || PrevStateno = 1030
+anim = 7022
+pos = -150,65
+postype = left
+facing = 1
+ownpal = 1
+supermovetime = 30
+scale = 1.5,1
+ignorehitpause = 1
+removeongethit = 0
+sprpriority = 3
+
+[State 2000, SPause]
+type = SuperPause
+trigger1 = AnimElem = 3
+time = 30
+pos = -14,-56
+poweradd = -1000
+sound = S10,0
+anim = -1
+p2defmul = 1
+
+[State 2000, SPause effect]
+type = Explod
+trigger1 = AnimElem = 3
+anim = 7000
+pos = -14,-56
+postype = p1
+ownpal = 1
+supermovetime = 30
+scale = 1,1
+ignorehitpause = 1
+removeongethit = 0
+sprpriority = 5
+
+[State 2000, SPause effect2]
+type = Explod
+trigger1 = AnimElem = 3
+anim = 7005
+pos = -14,-56
+postype = p1
+ownpal = 1
+supermovetime = 30
+scale = 1,1
+ignorehitpause = 1
+removeongethit = 0
+sprpriority = -1
+
+[State 2000, nofg]
+type = AssertSpecial
+trigger1 = AnimElem = 3
+flag = noFG
+flag2 = noBG
+flag3 = nobardisplay
+
+[State 2000, bg]
+type = BGPalFX
+trigger1 = AnimElem = 3
+time = 30
+mul = 0,0,0
+
+[State 2000, snd]
+type = PlaySND
+trigger1 = AnimElem = 5
+volume = 75
+channel = 2
+value = 5,1
+
+[State 2000, snd2]
+type = PlaySND
+trigger1 = AnimElem = 1
+volume = 75
+channel = 2
+value = 5,0
+
+[State 2000, snd1]
+type = PlaySND
+trigger1 = AnimElem = 6
+volume = 75
+channel = 1
+value = 7,0
+
+[State 2000, proj]
+type = Projectile
+trigger1 = AnimElem = 6
+animtype = DiagUp
+guardflag = MA
+attr = S, HP
+damage = Ceil(39.2857),Ceil(3.9285)
+pausetime = 2,4
+fall = 1
+fall.xvelocity = -4.05
+fall.yvelocity = -3.75
+fall.recover = 0
+projanim = 2001
+projhitanim = 2002
+projremanim = 2002
+projhits = 5
+projmisstime = 2
+projpriority = 6
+projsprpriority = 4
+offset = 54,-62
+postype = p1
+velocity = 4.05
+remvelocity = 0
+getpower = 0
+givepower = Ceil(5.714285)
+sparkno = 1
+sparkxy = 15, 0
+hitsound = S9,0
+guard.sparkno = S6135
+guard.pausetime = 1,2
+guard.slidetime = 28
+guard.hittime = 56
+guardsound = 6, 0
+ground.type = High
+ground.slidetime = 28
+ground.hittime  = 28
+ground.velocity = -4.75,-9.25
+airguard.velocity = -1.9,-.8
+air.type = High
+air.velocity = -4.55,-9.25
+air.hittime = 10
+yaccel= .62
+ID = 2000
+ownpal = 1
+
+;[State 2000, pause]
+;type = Pause
+;trigger1 = ProjHit = 1
+;time = 3
+;pausebg = 0
+
+[State 2000, back]
+type = ChangeState
+trigger1 = AnimTime = 0
+value = 0
+ctrl = 1
+
+;---------------------------------------------------------------------------
+;Shinkuu Hadou Ken DM - Fast
+[Statedef 2001]
+type = S
+movetype = A
+physics = S
+anim = 2000
+ctrl = 0
+sprpriority = 1
+juggle = 2
+poweradd = 0
+velset = 0,0
+
+[State 2001, posset]
+type = PosSet
+trigger1 = PrevStateno = 1025 || PrevStateno = 1030
+y = 0
+
+[State 2001, Super Cancel]
+type = Explod
+triggerall = AnimElem = 3
+trigger1 = PrevStateno = 1000 || PrevStateno = 1005 || PrevStateno = 1025 || PrevStateno = 1030
+anim = 7020
+pos = 65,66
+postype = left
+facing = 1
+ownpal = 1
+supermovetime = 30
+scale = 0.5,0.5
+ignorehitpause = 1
+removeongethit = 0
+sprpriority = 4
+
+[State 2001, Super Cancel1]
+type = Explod
+triggerall = AnimElem = 3
+trigger1 = PrevStateno = 1000 || PrevStateno = 1005 || PrevStateno = 1025 || PrevStateno = 1030
+anim = 7021
+pos = -5,65
+postype = left
+facing = 1
+ownpal = 1
+supermovetime = 30
+scale = 1.5,1
+ignorehitpause = 1
+removeongethit = 0
+sprpriority = 5
+
+[State 2001, Super Cancel2]
+type = Explod
+triggerall = AnimElem = 3
+trigger1 = PrevStateno = 1000 || PrevStateno = 1005 || PrevStateno = 1025 || PrevStateno = 1030
+anim = 7022
+pos = -150,65
+postype = left
+facing = 1
+ownpal = 1
+supermovetime = 30
+scale = 1.5,1
+ignorehitpause = 1
+removeongethit = 0
+sprpriority = 3
+
+[State 2001, SPause]
+type = SuperPause
+trigger1 = AnimElem = 3
+time = 30
+pos = -14,-56
+poweradd = -1000
+sound = S10,0
+anim = -1
+p2defmul = 1
+
+[State 2001, SPause effect]
+type = Explod
+trigger1 = AnimElem = 3
+anim = 7000
+pos = -14,-56
+postype = p1
+ownpal = 1
+supermovetime = 30
+scale = 1,1
+ignorehitpause = 1
+removeongethit = 0
+sprpriority = 5
+
+[State 2001, SPause effect2]
+type = Explod
+trigger1 = AnimElem = 3
+anim = 7005
+pos = -14,-56
+postype = p1
+ownpal = 1
+supermovetime = 30
+scale = 1,1
+ignorehitpause = 1
+removeongethit = 0
+sprpriority = -1
+
+[State 2001, nofg]
+type = AssertSpecial
+trigger1 = AnimElem = 3
+flag = noFG
+flag2 = noBG
+flag3 = nobardisplay
+
+[State 2001, bg]
+type = BGPalFX
+trigger1 = AnimElem = 3
+time = 30
+mul = 0,0,0
+
+[State 2001, snd]
+type = PlaySND
+trigger1 = AnimElem = 5
+volume = 75
+channel = 2
+value = 5,1
+
+[State 2001, snd2]
+type = PlaySND
+trigger1 = AnimElem = 1
+volume = 75
+channel = 2
+value = 5,0
+
+[State 2001, snd1]
+type = PlaySND
+trigger1 = AnimElem = 6
+volume = 75
+channel = 1
+value = 7,0
+
+[State 2001, proj]
+type = Projectile
+trigger1 = AnimElem = 6
+animtype = DiagUp
+guardflag = MA
+attr = S, HP
+damage = Ceil(39.2857),Ceil(3.9285)
+pausetime = 2,4
+fall = 1
+fall.xvelocity = -4.05
+fall.yvelocity = -3.75
+fall.recover = 0
+projanim = 2001
+projhitanim = 2002
+projremanim = 2002
+projhits = 5
+projmisstime = 2
+projpriority = 6
+projsprpriority = 4
+offset = 54,-62
+postype = p1
+velocity = 6
+remvelocity = 0
+getpower = 0
+givepower = Ceil(5.714285)
+sparkno = 1
+sparkxy = 15, 0
+hitsound = S9,0
+guard.sparkno = S6135
+guard.pausetime = 1,2
+guard.slidetime = 28
+guard.hittime = 56
+guardsound = 6, 0
+ground.type = High
+ground.slidetime = 28
+ground.hittime  = 28
+ground.velocity = -4.75,-9.25
+airguard.velocity = -1.9,-.8
+air.type = High
+air.velocity = -4.55,-9.25
+air.hittime = 10
+yaccel= .62
+ID = 2000
+ownpal = 1
+
+;[State 2001, pause]
+;type = Pause
+;trigger1 = ProjHit = 1
+;time = 3
+;pausebg = 0
+
+[State 2001, back]
+type = ChangeState
+trigger1 = AnimTime = 0
+value = 0
+ctrl = 1
+
+;---------------------------------------------------------------------------
+;Shinkuu Tatsumaki Sempuu Kyaku
+[Statedef 2005]
+type = S
+movetype = A
+physics = N
+juggle = 10
+anim = 2005
+velset = 0,0
+ctrl = 0
+
+[State 2005, SPause]
+type = SuperPause
+trigger1 = AnimElem = 1
+time = 30
+pos = -17,-3
+sound = S10,0
+poweradd = -1000
+anim = -1
+p2defmul = 1
+
+[State 2005, SPause effect]
+type = Explod
+trigger1 = AnimElem = 1
+anim = 7000
+pos = -17,-3
+postype = p1
+ownpal = 1
+supermovetime = 30
+scale = 1,1
+ignorehitpause = 1
+removeongethit = 0
+sprpriority = 5
+
+[State 2005, SPause effect2]
+type = Explod
+trigger1 = AnimElem = 1
+anim = 7005
+pos = -17,-3
+postype = p1
+ownpal = 1
+supermovetime = 30
+scale = 1,1
+ignorehitpause = 1
+removeongethit = 0
+sprpriority = -1
+
+[State 2005, nofg]
+type = AssertSpecial
+trigger1 = AnimElem = 1
+flag = noFG
+flag2 = noBG
+flag3 = nobardisplay
+
+[State 2005, bg]
+type = BGPalFX
+trigger1 = AnimElem = 1
+time = 30
+mul = 0,0,0
+
+[State 2005, snd]
+type = PlaySND
+trigger1 = AnimElem = 3
+volume = 75
+channel = 0
+value = 5,2
+
+[State 2005, snd1]
+type = PlaySND
+trigger1 = AnimElem = 6
+volume = 75
+channel = 1
+value = 7,3
+
+[State 2005, dust]
+type = Explod
+trigger1 = AnimElem = 7
+anim = 2006
+sprpriority = 2
+postype = p1
+pos = 0,0
+removetime = 56
+removeongethit = 0
+
+[State 2005, nhb]
+type = NotHitBy
+trigger1 = Time > 3 && Time < 19
+value = SCA
+
+[State 2005, override]
+type = HitOverride
+trigger1 = 1 && Pos Y < 0
+time = 1
+attr = SCA, NA, NP, SA, SP, HA, HP
+forceair = 1
+
+[State 2005, velocity]
+type = VelAdd
+trigger1 = Time > 3 && Time < 19
+y = -0.15
+
+[State 2005, velset]
+type = VelSet
+trigger1 = Time > 18 && Time < 59 
+y = 0
+
+[State 2005, pause]
+type = Pause
+trigger1 = Movehit = 1
+time = 2
+pausebg = 0
+
+[State 2005, ppush]
+type = PlayerPush
+trigger1 = 1
+value = 0
+
+[State 2005, aryu]
+type = Helper
+trigger1 = AnimElem = 3
+name = "ryusumaki"
+postype = p1
+pos = 0, 0
+stateno = 2010
+
+[State 2005, Hit]
+type = HitDef
+trigger1 = AnimElem = 8
+trigger2 = AnimElem = 16
+trigger3 = AnimElem = 24
+trigger4 = AnimElem = 32
+trigger5 = AnimElem = 40
+trigger6 = AnimElem = 48
+animtype = Hard
+guardflag = HA
+attr = A, HA
+damage = Ceil(19.5741),Ceil(1.9574)
+pausetime = 1,4
+priority = 4,Hit
+getpower = 0
+givepower = Ceil(5.714285)
+sparkno = 1
+sparkxy = -10, -80
+hitsound = S9,3
+;snap = 30
+;p2facing = -1
+guard.sparkno = S6135
+guard.pausetime = 1,2
+guard.slidetime = 31
+guard.hittime = 62
+guardsound = 6, 0
+ground.type = Low
+ground.slidetime = 30
+ground.hittime  = 30
+ground.velocity = 11.25
+airguard.velocity = -1.9,-1
+down.hittime = 14
+down.bounce = 1
+air.fall = 1
+air.type = High
+air.velocity = 1.75,-3
+air.hittime = 27
+air.juggle = 15
+yaccel = .5
+
+[State 2005, Hit]
+type = HitDef
+trigger1 = AnimElem = 56
+animtype = DiagUp
+guardflag = MA
+attr = A, HA
+damage = Ceil(19.5741),Ceil(1.9574)
+pausetime = 10,12
+priority = 4,Hit
+getpower = 0
+givepower = Ceil(5.714285)
+sparkno = 2
+sparkxy = -10, -80
+fall = 1
+fall.xvelocity = -4.05
+fall.yvelocity = -3.75
+fall.recover = 0
+hitsound = S9,2
+;snap = 20
+;p2facing = -1
+guard.sparkno = S6135
+guard.pausetime = 8,10
+guard.slidetime = 31
+guard.hittime = 62
+guardsound = 6, 0
+ground.type = Low
+ground.slidetime = 30
+ground.hittime  = 18
+ground.velocity = -4.05,-8.25
+airguard.velocity = -1.9,-1
+down.hittime = 14
+down.bounce = 1
+air.fall = 1
+air.type = High
+air.velocity = 4.05,-8.25
+air.hittime = 18
+air.juggle = 15
+yaccel = .5
+
+[State 2005, velocity1]
+type = VelAdd
+trigger1 = Time > 48 && Pos Y < 0
+y = 0.1
+
+[State 2005, velset1]
+type = VelSet
+trigger1 = Time > 10 && Pos Y >= 0
+x = 0
+y = 0
+
+[State 2005, change]
+type = ChangeState
+trigger1 = Time > 10 && Pos Y >= 0
+value = 52
+
+;---------------------------------------------------------------------------
+;S.T.S.K - Ryu Helper
+[Statedef 2010]
+type = S
+movetype = A
+physics = N
+juggle = 10
+anim = 2005
+velset = 0,0
+ctrl = 0
+
+[State 2010, nhb]
+type = NotHitBy
+trigger1 = 1
+value = SCA
+
+[State 2010, InvizEdge]
+type = AssertSpecial
+trigger1 = !(Time%2)
+flag = invisible
+
+[State 2010, velocity]
+type = VelAdd
+trigger1 = Time > 3 && Time < 19
+y = -0.15
+
+[State 2010, velset]
+type = VelSet
+trigger1 = Time > 18 && Time < 59 
+y = 0
+
+[State 2010, pause]
+type = Pause
+trigger1 = Movehit = 1
+time = 1
+pausebg = 0
+
+[State 2010, ppush]
+type = PlayerPush
+trigger1 = 1
+value = 0
+
+[State 2010, Hit]
+type = HitDef
+trigger1 = AnimElem = 16
+trigger2 = AnimElem = 24
+trigger3 = AnimElem = 32
+trigger4 = AnimElem = 40
+trigger5 = AnimElem = 48
+animtype = Hard
+guardflag = HA
+attr = A, HA
+damage = Ceil(19.5741),Ceil(1.9574)
+pausetime = 1,4
+priority = 4,Hit
+getpower = 0
+givepower = Ceil(5.714285)
+sparkno = 1
+sparkxy = -20, -80
+hitsound = S9,1
+;snap = -15
+guard.sparkno = S6135
+guard.pausetime = 1,2
+guard.slidetime = 31
+guard.hittime = 62
+guardsound = 6, 0
+ground.type = High
+ground.slidetime = 30
+ground.hittime  = 30
+ground.velocity = -4.25
+airguard.velocity = -1.9,-1
+down.hittime = 14
+down.bounce = 1
+air.fall = 1
+air.type = High
+air.velocity = -1.75,-2
+air.hittime = 27
+air.juggle = 15
+yaccel = .5
+
+[State 2010, velocity1]
+type = VelAdd
+trigger1 = Time > 48 && Pos Y < 0
+y = 0.1
+
+[State 2010, velset1]
+type = VelSet
+trigger1 = Time > 10 && Pos Y >= 0
+x = 0
+y = 0
+
+[State 2010, change]
+type = DestroySelf
+trigger1 = AnimTime = 0
+trigger2 = Parent, Stateno != 2005
+
+;---------------------------------------------------------------------------
+;Shin Shouryuu Ken LDM
+[Statedef 2015]
+type = S
+movetype = A
+physics = N
+juggle = 5
+velset = 0,0
+ctrl = 0
+
+[State 2015, shinshoryuken]
+type = ChangeAnim
+trigger1 = Time = 1 && p2bodydist x <= 22
+value = 2010
+
+[State 2015, kageshoryuken]
+type = ChangeAnim
+trigger1 = Time = 1 && p2bodydist x > 22
+value = 2011
+
+[State 2015, SPause]
+type = SuperPause
+trigger1 = Anim = 2010 || Anim = 2011
+trigger1 = AnimElem = 1
+time = 30
+pos = -15,-59
+sound = S10,2
+poweradd = -2000
+anim = -1
+p2defmul = 1
+
+[State 2015, SPause effect]
+type = Explod
+trigger1 = Anim = 2010 || Anim = 2011
+trigger1 = AnimElem = 1
+anim = 7010
+pos = -15,-59
+postype = p1
+ownpal = 1
+supermovetime = 30
+scale = 1,1
+ignorehitpause = 1
+removeongethit = 0
+sprpriority = 5
+
+[State 2015, SPause effect2]
+type = Explod
+trigger1 = Anim = 2010 || Anim = 2011
+trigger1 = AnimElem = 1
+anim = 7015
+pos = -14,-56
+postype = p1
+ownpal = 1
+supermovetime = 30
+scale = 1,1
+ignorehitpause = 1
+removeongethit = 0
+sprpriority = -1
+
+[State 2015, nofg]
+type = AssertSpecial
+trigger1 = Anim = 2010 || Anim = 2011
+trigger1 = AnimElem = 1
+flag = noFG
+flag2 = noBG
+flag3 = nobardisplay
+
+[State 2015, bg]
+type = BGPalFX
+trigger1 = Anim = 2010 || Anim = 2011
+trigger1 = AnimElem = 1
+time = 30
+mul = 0,0,0
+
+[State 2015, snd]
+type = PlaySND
+triggerall = Anim = 2010
+trigger1 = AnimElem = 2
+volume = 75
+channel = 0
+value = 5,3
+
+[State 2015, aftershin]
+type = AfterImage
+trigger1 = Time = 1 && Anim = 2010
+time = 48
+framegap=3
+length=9
+trans = add1
+paladd = 0,0,0
+palmul = 1,1,1
+palbright = 10,10,10
+palcontrast = 120,120,120
+
+[State 2015, afterkage]
+type = AfterImage
+trigger1 = Time = 1 && Anim = 2011
+time = 48
+framegap=3
+length=9
+trans = add1
+paladd = 0,0,0
+palmul = 1,1,1
+palbright = 10,10,10
+palcontrast = 120,120,120
+
+[State 2015, sndryuuken]
+type = PlaySND
+trigger1 = Anim = 2011 && AnimElem = 3;Kage
+trigger2 = Anim = 2010 && AnimElem = 5;Shin
+volume = 75
+channel = 0
+value = 5,4
+
+[State 2015, nhb]
+type = NotHitBy
+triggerall = Anim = 1010
+trigger1 = AnimElem = 1
+trigger2 = AnimElem = 2
+trigger3 = AnimElem = 3
+value = SCA
+
+[State 2015, override]
+type = HitOverride
+trigger1 = 1 && Pos Y < 0
+time = 1
+attr = SCA, NA, NP, SA, SP, HA, HP
+forceair = 1
+
+;[State 2015, vush]
+;type = PlaySND
+;trigger1 = AnimElem(1050) = 2 && Time < 9
+;volume = 75
+;channel = 1
+;value = 205,0
+
+[State 2015, Velkage]
+type = VelSet
+trigger1 = Anim = 2011
+trigger1 = AnimElem = 3
+X = 3.55
+Y = -11.25
+
+[State 2015, Velshin]
+type = VelSet
+trigger1 = Anim = 2010
+trigger1 = AnimElem = 5
+X = 3.55
+Y = -11.25
+
+[State 2015, gravkage]
+type = VelAdd
+trigger1 = Anim = 2011
+trigger1 = Time > 6
+Y = 0.62
+
+[State 2015, gravxkage]
+type = VelAdd
+trigger1 = Anim = 2011
+trigger1 = Time > 6 && Vel X >= 0
+x = -0.05
+
+[State 2015, gravshin]
+type = VelAdd
+trigger1 = Anim = 2010
+trigger1 = Time > 12
+Y = 0.62
+
+[State 2015, gravxshin]
+type = VelAdd
+trigger1 = Anim = 2010
+trigger1 = Time > 12 && Vel X >= 0
+x = -0.05
+
+;[State 2015, pause]
+;type = Pause
+;trigger1 = Movehit = 1
+;time = 3
+;pausebg = 0
+
+[State 2015, Hit]
+type = HitDef
+triggerall = Anim = 2010
+trigger1 = AnimElem = 2
+animtype = Hard
+hitflag = MA-
+guardflag = MA
+attr = S, HA
+damage = Ceil(133.9285),Ceil(13.3928)
+pausetime = 36,39
+priority = 4,Hit
+getpower = 0
+givepower = Ceil(5.714285)
+sparkno = 2
+sparkxy = -15, -65
+hitsound = S9,1
+guard.sparkno = S6135
+guard.pausetime = 18,19
+guard.slidetime = 29
+guard.hittime = 58
+guardsound = 6, 0
+ground.type = High
+ground.slidetime = 28
+ground.hittime  = 28
+ground.velocity = 0, 0
+airguard.velocity = -1.9,-1
+down.hittime = 15
+air.fall = 1
+air.type = High
+air.velocity = -1.75,-2
+air.hittime = 27
+air.juggle = 15
+yaccel = .5
+envshake.time = 36
+envshake.freq = 80
+envshake.ampl = -2
+
+[State 2015, Hit1]
+type = HitDef
+triggerall = Anim = 2010
+trigger1 = AnimElem = 4
+animtype = Hard
+guardflag = MA
+attr = S, HA
+damage = Ceil(147.3214),Ceil(14.7321)
+pausetime = 45,48
+priority = 4,Hit
+getpower = 0
+givepower = Ceil(5.714285)
+sparkno = 2
+sparkxy = -11, -61
+hitsound = S9,4
+guard.sparkno = S6135
+guard.pausetime = 22,24
+guard.slidetime = 29
+guard.hittime = 58
+guardsound = 6, 0
+ground.type = Low
+ground.slidetime = 28
+ground.hittime  = 28
+ground.velocity = 0, 0
+airguard.velocity = -1.9,-1
+down.hittime = 15
+air.fall = 1
+air.type = High
+air.velocity = -1.75,-2
+air.hittime = 27
+air.juggle = 15
+yaccel = .5
+envshake.time = 45
+envshake.freq = 80
+envshake.ampl = 2
+
+[State 2015, Hit2]
+type = HitDef
+triggerall = Anim = 2010
+trigger1 = AnimElem = 5
+animtype = HitUp
+guardflag = MA
+attr = S, HA
+damage = Ceil(104.9107),Ceil(10.4910)
+pausetime = 12,13
+priority = 4,Hit
+getpower = 0
+givepower = Ceil(5.714285)
+sparkno = 2
+sparkxy = -15, -70
+hitsound = S9,2
+guard.sparkno = S6135
+guard.pausetime = 10,11
+guard.slidetime = 29
+guard.hittime = 58
+guardsound = 6, 0
+ground.type = Low
+ground.slidetime = 28
+ground.hittime  = 28
+ground.velocity = 0, -6
+airguard.velocity = -1.9,-1
+down.hittime = 15
+air.fall = 1
+air.type = High
+air.velocity = -1.75,-2
+air.hittime = 27
+air.juggle = 15
+yaccel = .5
+envshake.time = 12
+envshake.freq = 100
+envshake.ampl = -3
+
+[State 2015, Hit3]
+type = HitDef
+triggerall = Anim = 2010
+trigger1 = AnimElem = 6
+animtype = DiagUp
+guardflag = MA
+attr = S, HA
+damage = Ceil(104.9107),Ceil(10.4910)
+pausetime = 8,10
+priority = 4,Hit
+getpower = 0
+givepower = Ceil(5.714285)
+fall = 1
+fall.xvelocity = -2.75
+fall.yvelocity = -3.75
+fall.recover = 0
+sparkno = 2
+sparkxy = -15, -70
+hitsound = S9,3
+guard.sparkno = S6135
+guard.pausetime = 6,8
+guard.slidetime = 29
+guard.hittime = 58
+guardsound = 6, 0
+ground.type = High
+ground.slidetime = 28
+ground.hittime  = 28
+ground.velocity = 0, -12
+airguard.velocity = -1.9,-1
+down.hittime = 15
+air.fall = 1
+air.type = High
+air.velocity = -2.75,-12
+air.hittime = 27
+air.juggle = 15
+yaccel = .5
+envshake.time = 8
+envshake.freq = 100
+envshake.ampl = -4
+
+[State 2015, HitKage]
+type = HitDef
+triggerall = Anim = 2011
+trigger1 = AnimElem = 3
+animtype = DiagUp
+guardflag = MA
+attr = A, HA
+damage = Ceil(80.3571),Ceil(8.0357)
+pausetime = 12,13
+priority = 4,Hit
+getpower = 0
+givepower = Ceil(5.714285)
+sparkno = 1
+sparkxy = -15, -78
+fall = 1
+fall.recover = 0
+hitsound = S9,2
+guard.sparkno = S6135
+guard.pausetime = 10,11
+guard.slidetime = 29
+guard.hittime = 58
+guardsound = 6, 0
+ground.type = Low
+ground.slidetime = 28
+ground.hittime  = 28
+ground.velocity = -3.25, -7.3
+airguard.velocity = -1.9,-1
+down.hittime = 15
+down.bounce = 1
+down.velocity = -1.75,-2
+air.fall = 1
+air.type = High
+air.velocity = -2.25,-8.75
+air.hittime = 27
+air.juggle = 15
+yaccel = .5
+
+[State 2015, Vel2]
+type = VelSet
+trigger1 = Anim = 2011
+trigger1 = AnimElem = 4
+X = 0
+
+[State 2015, Vel2shin]
+type = VelSet
+trigger1 = Anim = 2010
+trigger1 = AnimElem = 7
+X = 0
+
+[State 2015, typeset]
+type = StateTypeSet
+trigger1 = Anim = 2011
+trigger1 = AnimElem = 4
+trigger2 = Anim = 2010
+trigger2 = AnimElem = 7
+movetype = I
+
+[State 2015, Vel3]
+type = VelSet
+trigger1 = Pos y >= 0 && Time > 15
+X = 0
+y = 0
+
+[State 2015, Pos]
+type = PosSet
+trigger1 = Pos y >= 0 && Time > 15
+y = 0
+
+[State 2015, ground]
+type = ChangeAnim
+trigger1 = Pos y >= 0 && Anim = 2011 && Time > 15
+value = 1011
+
+[State 2015, back]
+type = ChangeState
+trigger1 = Anim = 1011
+trigger1 = AnimTime = 0
+trigger1 = Pos y >= 0
+value = 0
+ctrl = 1
+
+[State 2015, back1]
+type = ChangeState
+trigger1 = Anim = 2010
+trigger1 = Time > 15
+trigger1 = Pos y >= 0
+value = 52
+
+;---------------------------------------------------------------------------
+;Shinkuu Hadou Ken LDM
+[Statedef 2020]
+type = S
+movetype = A
+physics = S
+anim = 2025
+ctrl = 0
+sprpriority = 1
+juggle = 2
+poweradd = 0
+velset = 0,0
+
+[State 2020, Dream Cancel]
+type = Explod
+triggerall = AnimElem = 3
+trigger1 = PrevStateno = 2000 || PrevStateno = 2001
+anim = 7025
+pos = -3,68
+postype = left
+facing = 1
+ownpal = 1
+supermovetime = 30
+scale = 0.5,0.5
+ignorehitpause = 1
+removeongethit = 0
+sprpriority = 4
+
+[State 2020, Dream Cancel1]
+type = Explod
+triggerall = AnimElem = 3
+trigger1 = PrevStateno = 2000 || PrevStateno = 2001
+anim = 7026
+pos = -5,65
+postype = left
+facing = 1
+ownpal = 1
+supermovetime = 30
+scale = 1.5,1
+ignorehitpause = 1
+removeongethit = 0
+sprpriority = 5
+
+[State 2020, Dream Cancel2]
+type = Explod
+triggerall = AnimElem = 3
+trigger1 = PrevStateno = 2000 || PrevStateno = 2001
+anim = 7027
+pos = -150,65
+postype = left
+facing = 1
+ownpal = 1
+supermovetime = 30
+scale = 1.5,1
+ignorehitpause = 1
+removeongethit = 0
+sprpriority = 3
+trans = addalpha
+alpha = 256, 135
+
+[State 2020, SPause]
+type = SuperPause
+trigger1 = AnimElem = 3
+time = 30
+pos = -14,-56
+poweradd = IfElse(PrevStateno = 2000 || PrevStateno = 2001,-3000,-2000)
+sound = S10,2
+anim = -1
+p2defmul = 1
+
+[State 2020, SPause effect]
+type = Explod
+trigger1 = AnimElem = 3
+anim = 7010
+pos = -15,-59
+postype = p1
+ownpal = 1
+supermovetime = 30
+scale = 1,1
+ignorehitpause = 1
+removeongethit = 0
+sprpriority = 5
+
+[State 2020, SPause effect2]
+type = Explod
+trigger1 = AnimElem = 3
+anim = 7015
+pos = -14,-56
+postype = p1
+ownpal = 1
+supermovetime = 30
+scale = 1,1
+ignorehitpause = 1
+removeongethit = 0
+sprpriority = -1
+
+[State 2020, nofg]
+type = AssertSpecial
+trigger1 = AnimElem = 3
+flag = noFG
+flag2 = noBG
+flag3 = nobardisplay
+
+[State 2020, bg]
+type = BGPalFX
+trigger1 = AnimElem = 3
+time = 30
+mul = 0,0,0
+
+[State 2020, snd]
+type = PlaySND
+trigger1 = AnimElem = 5
+volume = 75
+channel = 2
+value = 5,1
+
+[State 2020, snd2]
+type = PlaySND
+trigger1 = AnimElem = 1
+volume = 75
+channel = 2
+value = 5,0
+
+[State 2020, snd1]
+type = PlaySND
+trigger1 = AnimElem = 6
+volume = 75
+channel = 1
+value = 7,0
+
+[State 2020, explod1]
+type = Explod
+trigger1 = AnimElem = 5
+anim = 2030
+postype = p1
+pos = 54,-64
+sprpriority = 2
+removeongethit = 1
+removetime = 36
+scale = 1,0.6
+ID = 2030
+
+[State 2020, explod1]
+type = Explod
+trigger1 = AnimElem = 7
+anim = 2031
+postype = p1
+pos = 54,-64
+sprpriority = 5
+removeongethit = 1
+removetime = 30
+scale = 1,0.6
+ID = 2031
+
+[State 2020, Shrink]
+type = ModifyExplod
+trigger1 = Time = [46,52]
+ID = 2030
+scale = 1,(0.6-((Time-46) * 0.1))
+
+[State 2020, Shrink1]
+type = ModifyExplod
+trigger1 = Time = [46,52]
+ID = 2031
+scale = 1, (0.6-((Time-46) * 0.1))
+
+[State 2015, pause]
+type = Pause
+trigger1 = ProjHit2020 = 1
+time = 3
+pausebg = 0
+
+[State 2020, proj]
+type = Projectile
+trigger1 = AnimElem = 7
+animtype = DiagUp
+guardflag = MA
+attr = S, HP
+damage = Ceil(392.8570),Ceil(39.2857)
+pausetime = 0,0
+fall = 1
+fall.xvelocity = -4.05
+fall.yvelocity = -3.75
+fall.recover = 0
+projanim = 2020
+projhitanim = -1
+projremanim = -1
+projhits = 1
+projmisstime = 2
+projpriority = 6
+projsprpriority = 6
+offset = 54,-64
+postype = p1
+velocity = 6
+remvelocity = 0
+getpower = 0
+givepower = Ceil(5.714285)
+sparkno = -1
+sparkxy = 15, 0
+hitsound = S9,3
+guard.sparkno = S6135
+guard.pausetime = 2,14
+guard.slidetime = 28
+guard.hittime = 56
+guardsound = 6, 0
+ground.type = High
+ground.slidetime = 28
+ground.hittime  = 28
+ground.velocity = -4.75,-11.25
+airguard.velocity = -1.9,-.8
+air.type = High
+air.velocity = -4.75,-11.25
+air.hittime = 13
+air.juggle = 15
+yaccel= .62
+ID = 2020
+ownpal = 1
+
+[State 2020, pause]
+type = Pause
+trigger1 = ProjHit = 1
+time = 3
+pausebg = 0
+
+[State 2020, back]
+type = ChangeState
+trigger1 = AnimTime = 0
+value = 0
+ctrl = 1

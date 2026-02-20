@@ -1,0 +1,570 @@
+;---------------------------------------------------------------------------
+; Lose by Time Over
+[Statedef 170]
+type = S
+ctrl = 0
+anim = 170
+velset = 0,0
+
+[State 170, 1]
+type = NotHitBy
+trigger1 = 1
+value = SCA
+time = 1
+
+;---------------------------------------------------------------------------
+; Win state decider
+[Statedef 180]
+type = S
+
+[State 180, 1]
+type = ChangeState
+trigger1 = Random <=500
+value = 181
+
+[State 180, 2]
+type = ChangeState
+trigger1 = Random <=500
+value = 182
+
+;---------------------------------------------------------------------------
+; Introduction Decider
+[Statedef 190]
+type = S
+
+[State 190, Mr.Karate]
+type = ChangeState
+trigger1 = p2Name = "Mr Karate" || p2Name = "Honki ni natta Mr. Karate" || p2Name = "NGBC Mr. Karate by Duende Macabro"
+trigger2 = p2Name = "Takuma" || p2Name = "Takuma Sakazaki" || p2Name = "Ryo"
+trigger3 = p2Name = "Ryo Sakazaki" || p2Name = "svckarate" || p2Name = "nbckarate"
+value = 192
+
+[State 190, 2]
+type = ChangeState
+trigger1 = p2Name != "Mr Karate" || p2Name != "Honki ni natta Mr. Karate" || p2Name != "NGBC Mr. Karate by Duende Macabro"
+trigger2 = p2Name != "Takuma" || p2Name != "Takuma Sakazaki" || p2Name != "Ryo"
+trigger3 = p2Name != "Ryo Sakazaki" || p2Name != "svckarate" || p2Name != "nbckarate"
+value = 191
+
+;---------------------------------------------------------------------------
+; Introduction Mr. Karate
+[Statedef 192]
+type = S
+ctrl = 0
+anim = 191
+velset = 0,0
+
+[State 192, 1]
+type = NotHitBy
+trigger1 = 1
+value = SCA
+time = 1
+
+[State 192, Mask]
+type = Explod
+trigger1 = !Time; = 1
+anim = 6010
+sprpriority = 2
+postype = p1
+removetime = -2
+removeongethit = 1
+
+[State 192, snd]
+type = PlaySND
+trigger1 = AnimElem = 23
+volume = 75
+channel = 0
+value = 2,0
+
+[State 192, assert]
+type = AssertSpecial
+trigger1 = 1
+flag = intro
+
+[State 192, lol]
+type = ChangeState
+trigger1 = AnimTime = 0
+value = 0
+
+;---------------------------------------------------------------------------
+; Introduction
+[Statedef 191]
+type = S
+ctrl = 0
+anim = 190
+velset = 0,0
+
+[State 191, 1]
+type = NotHitBy
+trigger1 = 1
+value = SCA
+time = 1
+
+[State 191, snd]
+type = PlaySND
+trigger1 = AnimElem = 3
+volume = 75
+channel = 0
+value = 2,2
+
+[State 191, assert]
+type = AssertSpecial
+trigger1 = 1
+flag = intro
+
+[State 191, lol]
+type = ChangeState
+trigger1 = AnimTime = 0
+value = 0
+
+;---------------------------------------------------------------------------
+; Taunt
+[Statedef 195]
+type = S
+ctrl = 0
+anim = 195
+velset = 0,0
+movetype = I
+physics = S
+sprpriority = 2
+
+[State 195, snd]
+type = PlaySND
+trigger1 = AnimElem = 3
+volume = 75
+channel = 0
+value = 2,4
+
+[State 195, 1]
+type = CtrlSet
+trigger1 = Time = 40
+value = 1
+
+[State 195, 2]
+type = ChangeState
+trigger1 = AnimTime = 0
+value = 0
+ctrl = 1
+
+;---------------------------------------------------------------------------
+;Emergency Roll
+[Statedef 6000]
+type = S
+Physics = S
+anim = 6000
+ctrl = 0
+
+[State 6000, ppush]
+type = PlayerPush
+trigger1 = 1
+value = 0
+
+[State 6000, Posy]
+type = PosSet
+trigger1 = PrevStateNo = 5050
+y = 0
+
+[State 6000, nhb]
+type = HitBy
+trigger1 = Time = 10
+value = SCA, NT, ST, HT
+time = 14
+
+[State 6000, turn]
+type = Turn
+trigger1 = Time < 8 && Command = "holdback"
+
+[State 6000, noautoturn]
+type = AssertSpecial
+trigger1 = 1
+flag = noautoturn
+
+[State 6000, vel]
+type = VelSet
+trigger1 = Time > 10 && Time < 32 && AnimTime != 0
+x = 4.85
+
+[State 6000, vel2]
+type = VelSet
+trigger1 = AnimElem = 10
+x = 0
+
+[State 6000, back]
+type = ChangeState
+trigger1 = AnimTime = 0
+value = 0
+ctrl = 1
+
+;---------------------------------------------------------------------------
+;Guard Cancel Emergency Roll
+[Statedef 6005]
+type = S
+Physics = S
+anim = 6000
+ctrl = 0
+
+[State 6005, Powerdown]
+type = PowerAdd
+trigger1 = Time = 1
+value = -1000
+
+[State 6005, PalFX]
+type = PalFX
+trigger1 = Time = 1
+time = 32
+add = 0,0,0
+ignorehitpause = 1
+sinadd = 150,150,150, 4
+
+[State 6005, EnvColor]
+type = EnvColor
+triggerall = !Time
+trigger1 = Time = 1
+value = 255,255,255
+time = 3
+under = 1
+
+[State 6005, afterimage]
+type = AfterImage
+trigger1 = Vel y <= 0
+time = 35
+framegap=3
+length=9
+trans = add1
+paladd = 0,0,0
+palmul = 1,1,1
+palbright = 10,10,10
+palcontrast = 120,120,120
+
+[State 6005, ppush]
+type = PlayerPush
+trigger1 = 1
+value = 0
+
+[State 6005, nhb]
+type = HitBy
+trigger1 = Time = 10
+value = SCA, NT, ST, HT
+time = 14
+
+[State 6005, turn]
+type = Turn
+trigger1 = Time < 8 && Command = "holdback"
+
+[State 6005, noautoturn]
+type = AssertSpecial
+trigger1 = 1
+flag = noautoturn
+
+[State 6005, vel]
+type = VelSet
+trigger1 = Time > 10 && Time < 32 && AnimTime != 0
+x = 4.85
+
+[State 6005, vel2]
+type = VelSet
+trigger1 = AnimElem = 10
+x = 0
+
+[State 6005, back]
+type = ChangeState
+trigger1 = AnimTime = 0
+value = 0
+ctrl = 1
+
+;---------------------------------------------------------------------------
+;Guard Cancel Blowback Attack 
+[Statedef 6006]
+type = S
+movetype = A
+physics = S
+anim = 1030
+ctrl = 0
+sprpriority = 1
+juggle = 14
+poweradd = 0
+
+[State 6006, Powerdown]
+type = PowerAdd
+trigger1 = Time = 1
+value = -1000
+
+[State 6006, PalFX]
+type = PalFX
+trigger1 = Time = 1
+time = 8
+add = 0,0,0
+ignorehitpause = 1
+sinadd = 150,150,150, 4
+
+[State 6006, nhb]
+type = HitBy
+trigger1 = Time = 10
+value = SCA, NT, ST, HT
+time = 14
+
+[State 6006, vush]
+type = PlaySND
+trigger1 = AnimElem = 6
+volume = 75
+channel = 1
+value = 215,0
+
+[State 6006, kiai1]
+type = PlaySND
+trigger1 = AnimElem = 6
+volume = 75
+channel = 0
+value = 3,3
+
+[State 6006, Pos]
+type = PosAdd
+trigger1 = AnimElem = 2
+x = 10
+
+[State 6006, Pos1]
+type = PosAdd
+trigger1 = AnimElem = 3
+x = 6
+
+[State 6006, Pos2]
+type = PosAdd
+trigger1 = AnimElem = 4
+x = 2
+
+[State 6006, Pos3]
+type = PosAdd
+trigger1 = AnimElem = 5
+x = 8
+
+[State 6006, Pos4]
+type = PosAdd
+trigger1 = AnimElem = 6
+x = 12
+
+[State 6006, Pos5]
+type = PosAdd
+trigger1 = AnimElem = 10
+x = 14
+
+[State 6006, Pos6]
+type = PosAdd
+trigger1 = AnimElem = 11
+x = 21
+
+[State 6006, pause]
+type = Pause
+trigger1 = MoveHit = 1
+time = 3
+pausebg = 0
+
+[State 6006, Hit]
+type = HitDef
+trigger1 = AnimElem = 6
+animtype = Hard
+guardflag = MA
+attr = S, SA
+damage = Ceil(95.4285)
+pausetime = 12,14
+priority = 5,Hit
+getpower = Ceil(IfElse(Var(1)=25,0,142.857142)),35
+givepower = Ceil(35.714285)
+sparkno = 2
+sparkxy = -15, -80
+fall = 1
+fall.recover = 0
+hitsound = 5,2
+guard.sparkno = S6135
+guard.pausetime = 10,12
+guard.slidetime = 31
+guard.hittime = 62
+guardsound = 6, 0
+ground.type = High
+ground.slidetime = 30
+ground.hittime  = 30
+ground.velocity = -4.35, -5.75
+airguard.velocity = -2.05,-1.2
+down.hittime = 14
+down.bounce = 1
+air.fall = 1
+air.type = High
+air.velocity = -3.05,-2.5
+air.hittime = 27
+air.juggle = 15
+yaccel = .5
+
+[State 6006, back]
+type = ChangeState
+trigger1 = AnimTime = 0
+value = 0
+ctrl = 1
+
+;---------------------------------------------------------------------------
+;Super Jump Start
+[Statedef 710]
+type    = S
+physics = S
+anim = 40
+ctrl = 0
+sprpriority = 1
+
+[State 710, Super Jump]
+type = PlaySnd
+trigger1 = Time = 0
+value = 40, 2
+
+[State 710, 1]
+type = VarSet
+trigger1 = Time = 0
+sysvar(1) = 0
+
+[State 710, afterimage]
+type = AfterImage
+trigger1 = Vel y <= 0
+time = 35
+framegap=3
+length=9
+trans = add1
+paladd = 0,0,0
+palmul = 1,1,1
+palbright = 10,10,10
+palcontrast = 120,120,120
+
+[State 710, 2]
+type = VarSet
+trigger1 = command = "holdfwd"
+sysvar(1) = 1
+
+[State 710, 3]
+type = VarSet
+trigger1 = command = "holdback"
+sysvar(1) = -1
+
+[State 710, 4]
+type = VelSet
+trigger1 = AnimTime = 0
+x = ifelse(sysvar(1)=0, const(velocity.jump.neu.x), ifelse(sysvar(1)=1, const(velocity.runjump.fwd.x)+1, const(velocity.runjump.back.x)-1))
+y = -11.00
+
+[State 710, 6]
+type = ChangeState
+trigger1 = AnimTime = 0
+value = 50
+ctrl = 1
+
+;---------------------------------------------------------------------------
+; Win pose 1
+[Statedef 181]
+type = S
+ctrl = 0
+anim = 181
+velset = 0,0
+
+[State 181, snd]
+type = PlaySND
+trigger1 = AnimElem = 4
+volume = 75
+channel = 0
+value = 2,3
+
+[State 181, 1]
+type = NotHitBy
+trigger1 = 1
+value = SCA
+time = 1
+
+;---------------------------------------------------------------------------
+; Win pose 2
+[Statedef 182]
+type = S
+ctrl = 0
+anim = 182
+velset = 0,0
+
+;[State 182, snd]
+;type = PlaySND
+;trigger1 = AnimElem = 22
+;volume = 75
+;channel = 0
+;value = 6010,0
+
+[State 182, 1]
+type = NotHitBy
+trigger1 = 1
+value = SCA
+time = 1
+
+;---------------------------------------------------------------------------
+; Override common states (use same number to override) :
+;---------------------------------------------------------------------------
+
+;---------------------------------------------------------------------------
+; States that are always executed (use statedef -2)
+;---------------------------------------------------------------------------
+
+[Statedef -2]
+
+[State -2, RandomSpark]
+type = VarRandom
+trigger1 = MoveHit
+V = 10
+range = 0,7
+
+[State -1, OncePerRoundVar]
+type = VarSet
+trigger1 = RoundState = 0
+v = 1
+value = 0
+
+[State -2, NoAirGuard]
+type = AssertSpecial
+trigger1 = 1
+flag = noairguard
+
+;---------------------------------------------------------------------------
+; States that are executed when in self's state file (use statedef -3)
+;---------------------------------------------------------------------------
+
+[Statedef -3]
+
+[State -3, Landing Sound]
+type = PlaySnd
+triggerall = Time = 1
+trigger1 = stateno = 52
+trigger2 = stateno = 106
+value = 40, 3
+
+[State -3, weakhit]
+type = PlaySnd
+triggerall = Random <= 200
+triggerall = Time = 1 && Alive = 1
+trigger1 = StateNo = 5000 || StateNo = 5010 || StateNo = 5020 || StateNo = 5070 || StateNo = 5100
+value = 1,0
+
+[State -3, weakhit1]
+type = PlaySnd
+triggerall = Random <= 200
+triggerall = Time = 1 && Alive = 1
+trigger1 = StateNo = 5000 || StateNo = 5010 || StateNo = 5020 || StateNo = 5070 || StateNo = 5100
+value = 1,1
+
+[State -3, weakhit2]
+type = PlaySnd
+triggerall = Random <= 200
+triggerall = Time = 1 && Alive = 1
+trigger1 = StateNo = 5000 || StateNo = 5010 || StateNo = 5020 || StateNo = 5070 || StateNo = 5100
+value = 1,2
+
+[State -3, weakhit2]
+type = PlaySnd
+triggerall = Random <= 200
+triggerall = Time = 1 && Alive = 1
+trigger1 = StateNo = 5000 || StateNo = 5010 || StateNo = 5020 || StateNo = 5070 || StateNo = 5100
+value = 1,3
+
+[State -3, weakhit3]
+type = PlaySnd
+triggerall = Random <= 200
+triggerall = Time = 1 && Alive = 1
+trigger1 = StateNo = 5000 || StateNo = 5010 || StateNo = 5020 || StateNo = 5070 || StateNo = 5100
+value = 1,4

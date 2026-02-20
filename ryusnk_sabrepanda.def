@@ -1,0 +1,41 @@
+; Player information
+[Info]
+name = "ryusnk"        ;Name of character
+displayname = "Ryu" ;Name of character to display
+versiondate = 6,1,2007    ;Version date of character
+mugenversion = 04,14,2001   ;Version of M.U.G.E.N character works on
+author = "Z Sabre User/Panda"         ;Character author name
+pal.defaults = 1,7,2,4     ;Default palettes in order of preference
+
+; Files for the player
+[Files]
+cmd     = ryusnk.cmd   ;Command set
+cns     = ryusnk.cns   ;Constants
+st      = ryusnkbasics.cns   ;Basic States
+st1      = ryusnknormals.cns   ;Normal States
+st2      = ryusnkoverride.cns   ;Override States
+st3      = ryusnkspecials.cns   ;Specials States
+st4      = ryusnkhypers.cns    ;Hypers States
+st5      = config.txt     ;Configuration
+stcommon = common1.cns ;Common states
+sprite  = ryusnk.sff   ;Sprite
+anim    = ryusnk.air   ;Animation
+;anim    = ryusnktrans.air   ;Animation, with transparent effects
+sound   = ryusnk.snd   ;Sound
+pal1    = ryu.act  ;Ryu Pallete
+pal2    = black.act  ;SF2 Ryu's Pallete (the best amagad evar)
+pal3    = orangef.act  ;Felineki's Orange SF2 Pallete (Orange/Blue)
+pal4    = alpha.act  ;SFA/Zero outfit (white bandana)
+pal5    = bluef.act   ;Felineki's Blue SF2 Pallete (Blue/Blue)
+pal6    = bluef2.act  ;Felineki's Blue SF2 Pallete (Blue/Red)
+pal7    = evil3.act  ;Kind of Violent.. still thinking about the color patterns
+pal8    = brownh.act  ;Hoshi's original rendition
+pal9    = kyu.act   ;K' Colors
+pal10    = evil.act  ;SFZ3 Evil Ryu
+pal11    = incas.act  ;Incas/Kurai Naito's brightier rendition
+pal12    = goldsilver.act   ;Diamond's Gold Silver colors
+
+; Arcade mode
+;[Arcade]
+;intro.storyboard = intro.def
+;ending.storyboard = ending.def

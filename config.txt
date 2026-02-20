@@ -1,0 +1,15 @@
+;---------------------------------------------------------
+;Ryu Configuration Options
+[Statedef -3]
+;
+;----------------------------------------------
+;Run/Dash
+;
+;value = 1 -> Dash
+;value = 0 -> Run
+
+[State -3, Run]
+type = VarSet
+trigger1 = 1
+v = 1
+value = 0

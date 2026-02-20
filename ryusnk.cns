@@ -1,0 +1,52 @@
+Ryu's Data
+[Data]
+life = 1000
+power = 5000
+attack = 100
+defence = 100
+fall.defence_up = 50
+liedown.time = 60
+airjuggle = 15
+sparkno = 2
+guard.sparkno = 40
+KO.echo = 0
+volume = 0
+IntPersistIndex = 20
+FloatPersistIndex = 40
+
+[Size]
+xscale = 1           ;Horizontal scaling factor.
+yscale = 1           ;Vertical scaling factor.
+ground.back = 18     ;Player width (back, ground)
+ground.front = 22    ;Player width (front, ground)
+air.back = 18        ;Player width (back, air)
+air.front = 25       ;Player width (front, air)
+height = 55      ;Height of player (for opponent to jump over)
+attack.dist = 160    ;Default attack distance
+proj.attack.dist = 90 ;Default attack distance for projectiles
+proj.doscale = 0     ;Set to 1 to scale projectiles too
+head.pos = -5, -90   ;Approximate position of head
+mid.pos = -5, -60    ;Approximate position of midsection
+shadowoffset = 0     ;Number of pixels to vertically offset the shadow
+draw.offset = 0,0    ;Player drawing offset in pixels (x, y)
+
+[Velocity]
+walk.fwd  = 2.8      ;Walk forward
+walk.back = -2.8     ;Walk backward
+run.fwd  = 5.6, 0    ;Run forward (x, y)
+run.back = -4.75,-4.4 ;Hop backward (x, y)
+jump.neu = 0,-11.0    ;Neutral jumping velocity (x, y)
+jump.back = -3.0,-11.0   ;Jump back Speed (x, y)
+jump.fwd = 3.0,-11.0      ;Jump forward Speed (x, y)
+runjump.back = -4.25,-11.0 ;Running jump speeds (opt)
+runjump.fwd = 4.25,-11.0      ;.
+airjump.neu = 0,-8.1      ;.
+airjump.back = -2.55      ;Air jump speeds (opt)
+airjump.fwd = 2.5         ;.
+
+[Movement]
+airjump.num = 0      ;Number of air jumps allowed (opt)
+airjump.height = 35  ;Minimum distance from ground before you can air jump (opt)
+yaccel = .72         ;Vertical acceleration
+stand.friction = .82  ;Friction coefficient when standing
+crouch.friction = .82 ;Friction coefficient when crouching
